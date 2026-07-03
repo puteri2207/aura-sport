@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sports Promo Page</title>
+
+<style>
+  body {
+    font-family: 'Roboto', Arial, sans-serif;
+    background-color: #f5f5f5;
+    margin: 0;
+    padding: 0;
+  }
+
+  .logo-link {
+    position: fixed;
+    top: 10px;
+    left: 15px;
+    z-index: 2000;
+  }
+
+  .logo-link img {
+    height: 60px;    
+    width: auto;     
+    display: block;
+  }
+
+
+  .top-banner {
+    width: 100%;
+    background: linear-gradient(90deg, #ff4c4c, #ff0000);
+    color: white;
+    text-align: center;
+    padding: 15px 0;
+    font-size: 20px;
+    font-weight: bold;
+  }
+
+  
+  .sidebar {
+    width: 250px;
+    background: white;
+    height: 100vh;
+    padding: 20px;
+    box-shadow: 2px 0 12px rgba(0,0,0,0.1);
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding-top: 90px; 
+  }
+
+  .sidebar h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: #333;
+  }
+
+  .sidebar ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .sidebar li {
+    font-size: 18px;
+    padding: 12px 0;
+  }
+
+  .sidebar a {
+    text-decoration: none;
+    color: #333;
+    display: block;
+    transition: 0.3s ease;
+  }
+
+  .sidebar a:hover {
+    margin-left: 10px;
+    color: #ff4c4c;
+    font-weight: bold;
+  }
+
+  
+  .sidebar a.active {
+    color: #ff4c4c;
+    font-weight: bold;
+  }
+
+
+  .content {
+    margin-left: 280px;
+    padding: 40px 40px 80px 40px;
+  }
+
+  .promo-title {
+    text-align: center;
+    font-size: 36px;
+    margin-bottom: 40px;
+    color: #333;
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  .products {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+  }
+
+  /* PRODUCT CARD */
+  .product-card {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+  }
+
+  .product-card img {
+    width: 100%;
+    max-width: 250px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 12px;
+  }
+
+  .product-card h3 {
+    margin: 10px 0;
+    font-size: 18px;
+    color: #333;
+    height: 50px;
+    overflow: hidden;
+  }
+
+  .old-price {
+    text-decoration: line-through;
+    color: grey;
+    font-size: 16px;
+    margin: 5px 0;
+  }
+
+  .new-price {
+    font-size: 20px;
+    font-weight: bold;
+    color: #ff4c4c;
+    transition: transform 0.2s ease;
+    display: inline-block;
+    margin: 5px 0;
+  }
+
+  .new-price:hover {
+    transform: scale(1.2);
+  }
+
+  
+  .category-section {
+    display: none;
+  }
+
+  
+  .category-section:target {
+    display: block;
+    animation: fadeIn 0.5s ease;
+  }
+
+  
+  #newfeatures {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+ 
+  footer {
+    background-color: #333;
+    color: white;
+    padding: 25px 40px;
+    text-align: center;
+    margin-top: 40px;
+  }
+
+  footer p {
+    margin: 5px 0;
+    font-size: 16px;
+  }
+</style>
+</head>
+<body>
+
+
+<a href="index.php" class="logo-link">
+  <img src="LOGO.AURA (1).png" alt="Aura Sports Logo">
+</a>
+
+<div class="top-banner">
+   Limited Time Offer!Grab Yours While You Still Can!
+</div>
+
+
+<div class="sidebar">
+  <h2>Categories</h2>
+  <ul>  
+    <li><a href="#newfeatures" class="active">New Features</a></li>
+    <li><a href="#shoes">Shoes</a></li>
+    <li><a href="#tops">Tops & T-Shirts</a></li>
+    <li><a href="#trousers">Trousers & Tights</a></li>
+    <li><a href="#socks">Socks</a></li>
+    <li><a href="#hats">Hats, Visors & Headbands</a></li>
+    <li><a href="#bags">Bags</a></li>
+  </ul>
+</div>
+
+
+<div class="content">
+  
+  <div id="newfeatures" class="category-section">
+    <h1 class="promo-title">Promo – New Features</h1>
+    <div class="products">
+      <div class="product-card">
+        <img src="product 1.jpg" alt="Product 1"/>
+        <h3>Lotto Women's Rose Tennis Visor</h3>
+        <p class="old-price">RM 329.00</p>
+        <p class="new-price">RM 229.00</p>
+      </div>
+      <div class="product-card">
+        <img src="product 2.jpg" alt="Product 2"/>
+        <h3>Adidas Ringer Tee</h3>
+        <p class="old-price">RM 799.00</p>
+        <p class="new-price">RM 599.00</p>
+      </div>
+      <div class="product-card">
+        <img src="product 3.jpg" alt="Product 3"/>
+        <h3>Umbro 50 CM sports bag </h3>
+        <p class="old-price">RM 159.00</p>
+        <p class="new-price">RM 119.00</p>
+      </div>
+      <div class="product-card">
+        <img src="product 4.jpg" alt="Product 4"/>
+        <h3>Under Armour HeatGear Compression</h3>
+        <p class="old-price">RM 189.00</p>
+        <p class="new-price">RM 139.00</p>
+      </div>
+      <div class="product-card">
+       <img src="products 5.jpg" alt="Product 5"/>
+        <h3>Nike AeroBill Legacy91 Headband</h3>
+        <p class="old-price">RM 109.00</p>
+        <p class="new-price">RM 79.00</p>
+      </div>
+      <div class="product-card">
+        <img src="product 6.jpg" alt="Product 6"/>
+        <h3>Adidas TrueStrength Yoga Cropped Long Sleeve Top</h3>
+        <p class="old-price">RM 179.00</p>
+        <p class="new-price">RM 129.00</p>
+      </div>
+    </div>
+  </div>
+
+  
+  <div id="shoes" class="category-section">
+    <h1 class="promo-title">Promo – Shoes</h1>
+    <div class="products">
+      <div class="product-card">
+        <img src="shoe1.jpg" alt="Shoe 1"/>
+        <h3>Adidas Air Zoom Pegasus 39</h3>
+        <p class="old-price">RM 599.00</p>
+        <p class="new-price">RM 429.00</p>
+      </div>
+      <div class="product-card">
+        <img src="shoes2.jpg" alt="Shoe 2"/>
+        <h3>Nike Ultraboost 5.0 DNA</h3>
+        <p class="old-price">RM 799.00</p>
+        <p class="new-price">RM 599.00</p>
+      </div>
+      <div class="product-card">
+        <img src="shoes3.jpg" alt="Shoe 3"/>
+        <h3>Nike Velocity Nitro 2</h3>
+        <p class="old-price">RM 569.00</p>
+        <p class="new-price">RM 399.00</p>
+      </div>
+      <div class="product-card">
+    	<img src="shoe 4.jpg" alt="Shoe 4"/>
+        <h3>Umbro Gel-Kayano 29</h3>
+        <p class="old-price">RM 699.00</p> 
+        <p class="new-price">RM 499.00</p>
+      </div>
+      <div class="product-card">
+        <img src="shoe5.jpg" alt="Shoe 5"/>
+        <h3>Adidas Grand Court TD Lifestyle Court Casual Shoes</h3>
+        <p class="old-price">RM 429.00</p>
+        <p class="new-price">RM 299.00</p>
+      </div>
+      <div class="product-card">
+        <img src="shoe6.jpg" alt="Shoe 6"/>
+        <h3>Lotto Ultra-light Cushioning Running Shoes</h3>
+        <p class="old-price">RM 659.00</p>
+        <p class="new-price">RM 459.00</p>
+      </div>
+    </div>
+  </div>
+
+  
+  <div id="tops" class="category-section">
+    <h1 class="promo-title">Promo – Tops & T-Shirts</h1>
+    <div class="products">
+      <div class="product-card">
+        <img src="shirt1.jpg" alt="Top 1"/> 
+        <h3>Nike Pro Men's Dri-FIT Tight Short-Sleeve</h3>
+        <p class="old-price">RM 139.00</p>
+        <p class="new-price">RM 99.00</p>
+      </div>
+      <div class="product-card">
+        <img src="shirt2.jpg" alt="Top 2"/>
+        <h3>Nike Men's Max90 T-Shirt</h3>
+        <p class="old-price">RM 149.00</p>
+        <p class="new-price">RM 109.00</p>
+      </div>
+      <div class="product-card">
+        <img src="shirt3.jpg" alt="Top 3"/>
+        <h3>Nike Sportswear Women's Slim Retro Polo Top</h3>
+        <p class="old-price">RM 119.00</p>
+        <p class="new-price">RM 79.00</p>
+      </div>
+      <div class="product-card">
+        <img src="shirt 4.jpg" alt="Top 4"/>
+        <h3>Adidas Linear Graphic Cali Tee</h3>
+        <p class="old-price">RM 169.00</p>
+        <p class="new-price">RM 119.00</p>
+      </div>
+      <div class="product-card">
+        <img src="shirt5.jpg" alt="Top 5"/>
+        <h3>Lotto Women's White Squadra Tank</h3>
+        <p class="old-price">RM 159.00</p>
+        <p class="new-price">RM 109.00</p>
+      </div>
+      <div class="product-card">
+        <img src="shirt6.jpg" alt="Top 6"/>
+        <h3>UMBRO Men's S/S Round Neck Shirt Green</h3>
+        <p class="old-price">RM 129.00</p>
+        <p class="new-price">RM 89.00</p>
+      </div>
+    </div>
+  </div>
+
+ 
+  <div id="trousers" class="category-section">
+    <h1 class="promo-title">Promo – Trousers & Tights</h1>
+    <div class="products">
+      <div class="product-card">
+        <img src="pants1.jpg" alt="Pants 1"/>
+        <h3>UMBRO Men's T-Bottom Navy</h3>
+        <p class="old-price">RM 239.00</p>
+        <p class="new-price">RM 169.00</p>
+      </div>
+      <div class="product-card">
+        <img src="pants2.jpg" alt="Pants 2"/>
+        <h3>Lotto Men's Black Multi-Sport Pants</h3>
+        <p class="old-price">RM 209.00</p>
+        <p class="new-price">RM 149.00</p>
+      </div>
+      <div class="product-card">
+        <img src="pants 3.jpg" alt="Pants 3"/>
+        <h3>Adidas Train Essentials 3-Stripes High-Waisted</h3>
+        <p class="old-price">RM 189.00</p>
+        <p class="new-price">RM 129.00</p>
+      </div>
+      <div class="product-card">
+        <img src="pants 4.jpg" alt="Pants 4"/>
+        <h3>Adidas Optime Rib 7/8 Leggings</h3>
+        <p class="old-price">RM 229.00</p>
+        <p class="new-price">RM 159.00</p>
+      </div>
+      <div class="product-card">
+        <img src="pants 5.jpg" alt="Pants 5"/>
+        <h3>Nike Tour Repel Flex Men's Slim Golf Trousers</h3>
+        <p class="old-price">RM 199.00</p>
+        <p class="new-price">RM 139.00</p>
+      </div>
+      <div class="product-card">
+        <img src="pants 6.jpg" alt="Pants 6"/>
+        <h3>Nike Club Fleece Men's Oversized French Trousers</h3>
+        <p class="old-price">RM 179.00</p>
+        <p class="new-price">RM 129.00</p>
+      </div>
+    </div>
+  </div>
+
+ 
+  <div id="socks" class="category-section">
+    <h1 class="promo-title">Promo – Socks</h1>
+    <div class="products">
+      <div class="product-card">
+        <img src="socks 1.jpg" alt="Socks 1"/>
+        <h3>3-Stripes Crew Socks</h3>
+        <p class="old-price">RM 85.00</p>
+        <p class="new-price">RM 72.50</p>
+      </div>
+      <div class="product-card">
+        <img src="socks 2.jpg" alt="Socks 2"/>
+        <h3>Cushioned Ankle sock 3</h3>
+        <p class="old-price">RM 79.00</p>
+        <p class="new-price">RM 63.30</p>
+      </div>
+      <div class="product-card">
+       <img src="socks 3.jpg" alt="Socks 3"/>
+        <h3>Senior Basic Soccer Socks</h3>
+        <p class="old-price">RM 30.00</p>
+        <p class="new-price">RM 19.00</p>
+      </div>
+      <div class="product-card">
+        <img src="socks 4.jpg" alt="Socks 4"/>
+        <h3>Everyday Essential Ankle Sock</h3>
+        <p class="old-price">RM 69.00</p>
+        <p class="new-price">RM 41.00</p>
+      </div>
+      <div class="product-card">
+        <img src="socks 5.jpg" alt="Socks 5"/>
+        <h3>Sportsware Socks</h3>
+        <p class="old-price">RM 69.00</p>
+        <p class="new-price">RM 38.00</p>
+      </div>
+      <div class="product-card">
+        <img src="socks 6.jpg" alt="Socks 6"/>
+        <h3>Crew Socks</h3>
+        <p class="old-price">RM 79.00</p>
+        <p class="new-price">RM 55.30</p>
+      </div>
+    </div>
+  </div>
+
+  
+  <div id="hats" class="category-section">
+    <h1 class="promo-title">Promo – Hats, Visors & Headbands</h1>
+    <div class="products">
+      <div class="product-card">
+        <img src="hat 1.jpg" alt="Hat 1"/>
+        <h3>Climacool Visor</h3>
+        <p class="old-price">RM 159.00</p>
+        <p class="new-price">RM 55.65</p>
+      </div>
+      <div class="product-card">
+        <img src="hat 2.jpg" alt="Hat 2"/>
+        <h3>3 Stripes New Logo Baseball</h3>
+        <p class="old-price">RM 99.00</p>
+        <p class="new-price">RM 49.50</p>
+      </div>
+      <div class="product-card">
+        <img src="hat 3.jpg" alt="Hat 3"/>
+        <h3>Vintage Lotto Snapback Racing Hat</h3>
+        <p class="old-price">RM 47.00</p>
+        <p class="new-price">RM 59.00</p>
+      </div>
+      <div class="product-card">
+        <img src="hat 4.jpg" alt="Hat 4"/>
+        <h3>Royal Blue Visor</h3>
+        <p class="old-price">RM 81.00</p>
+        <p class="new-price">RM 135.00</p>
+      </div>
+      <div class="product-card">
+        <img src="hat 5.jpg" alt="Hat 5"/>
+        <h3>Big Head Baseball Cap</h3>
+        <p class="old-price">RM 45.00</p>
+        <p class="new-price">RM 69.50</p>
+      </div>
+      <div class="product-card">
+        <img src="hat 6.jpg" alt="Hat 6"/>
+        <h3>Iconic Drill Bucket Hat</h3>
+        <p class="old-price">RM 199.00</p>
+        <p class="new-price">RM 89.25</p>
+      </div>
+    </div>
+  </div>
+
+  
+  <div id="bags" class="category-section">
+    <h1 class="promo-title">Promo – Bags</h1>
+    <div class="products">
+      <div class="product-card">
+        <img src="bag 1.jpg" alt="Bag 1"/>
+        <h3>Nike Sportswear Utility Power</h3>
+        <p class="old-price">RM 169.00</p>
+        <p class="new-price">RM 119.00</p>
+      </div>
+      <div class="product-card">
+        <img src="bag 2.jpg" alt="Bag 2"/>
+        <h3>Adidas Defender IV Small Backpack</h3>
+        <p class="old-price">RM 149.00</p>
+        <p class="new-price">RM 99.00</p>
+      </div>
+      <div class="product-card">
+        <img src="bag 3.jpg" alt="Bag 3"/>
+        <h3>Lotto Team Liga Training Bag</h3>
+        <p class="old-price">RM 139.00</p>
+        <p class="new-price">RM 89.00</p>
+      </div>
+      <div class="product-card">
+        <img src="bag 4.jpg" alt="Bag 4"/>
+        <h3>Umbro Training Bag</h3>
+        <p class="old-price">RM 199.00</p>
+        <p class="new-price">RM 139.00</p>
+      </div>
+      <div class="product-card">
+        <img src="bag 5.jpg" alt="Bag 5"/>
+        <h3>Adidas Rucksack Backpack</h3>
+        <p class="old-price">RM 159.00</p>
+        <p class="new-price">RM 109.00</p>
+      </div>
+      <div class="product-card">
+        <img src="bag 6.jpg" alt="Bag 6"/>
+        <h3>Nike Balance Accelerate Backpack</h3>
+        <p class="old-price">RM 129.00</p>
+        <p class="new-price">RM 89.00</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

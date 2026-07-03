@@ -1,0 +1,284 @@
+@charset "utf-8";
+/* CSS Document */
+
+/* ==================================== */
+/* Gaya Asas & Reset */
+/* ==================================== */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #fff;
+}
+
+
+/* ==================================== */
+/* BAHAGIAN 1: Navigasi dan Banner Atas */
+/* ==================================== */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: #fff;
+    border-bottom: 1px solid #eee;
+    position: relative;
+}
+
+.nav-left {
+    z-index: 10;
+}
+
+.small-logo {
+    height: 90px;
+    width: auto;
+    display: block;
+}
+
+.nav-center-men {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+}
+
+.nav-center-men a {
+    text-decoration: none;
+    color: #000;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+
+/* ==================================== */
+/* Banner / Main Content */
+/* ==================================== */
+
+.main-content {
+    position: relative;
+    width: 100%;
+    display: block;
+}
+
+.main-banner-image {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ============================== */
+/* Banner Slide Kotak Kecil Portrait */
+/* ============================== */
+.banner-slider {
+    width: 200px;       /* kotak kecil portrait */
+    height: 300px;
+    position: relative;
+    overflow: hidden;
+    margin: 20px auto;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.3);
+}
+
+.slides {
+    display: flex;
+    width: 300%; /* 3 slide */
+    height: 100%;
+    transition: all 0.5s ease;
+}
+
+.slide {
+    width: 100%;
+    flex-shrink: 0;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+#slide1:checked ~ .slides { transform: translateX(0%); }
+#slide2:checked ~ .slides { transform: translateX(-100%); }
+#slide3:checked ~ .slides { transform: translateX(-200%); }
+
+.navigation {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 5px;
+}
+
+.nav-btn {
+    width: 12px;
+    height: 12px;
+    background: #fff;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 1px solid #000;
+}
+
+input[type=radio] {
+    display: none;
+}
+
+.promo-text {
+    text-align: center;
+    padding: 40px 20px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.promo-text h1 {
+    font-family: 'Impact', sans-serif;
+    font-size: 48px;
+    color: #000;
+    margin: 0;
+    letter-spacing: 2px;
+}
+
+
+/* ==================================== */
+/* BAHAGIAN 2: GRID PRODUK */
+/* ==================================== */
+
+.filter-sort-btn {
+    padding: 10px 15px;
+    border: 1px solid #000;
+    background-color: #fff;
+    color: #000;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+/* ========================== */
+/* FLEX ROW UNTUK PAGE SOCKS */
+/* ========================== */
+
+.product-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px;
+}
+
+.product-row .product-card {
+    width: 30%;       /* 3 kotak satu baris */
+    background: white;
+    padding: 10px;
+    text-align: center;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.product-row .product-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+
+/* ============================== */
+/* GRID PRODUK (4 KOTAK) */
+/* ============================== */
+
+.product-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, auto));  
+    gap: 20px;
+    padding: 20px;
+}
+
+/* GRID PUNYA CARD */
+.product-container .product-card {
+    background: #fff;
+    text-align: left;
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* Square image container */
+.product-image-area {
+    background-color: #f5f5f5;
+    position: relative;
+    width: 100%;
+    padding-top: 100%; /* 1:1 ratio */
+    height: 0;
+    margin-bottom: 10px;
+}
+
+.product-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.product-details {
+    padding-top: 10px;
+}
+
+/* Product text */
+.current-price {
+    font-weight: bold;
+    color: #000;
+    margin: 5px 0 2px 0;
+}
+
+.original-price {
+    text-decoration: line-through;
+    color: red;
+    font-size: 12px;
+    margin: 0 0 5px 0;
+}
+
+.product-name {
+    font-weight: bold;
+    font-size: 14px;
+    margin: 0 0 2px 0;
+}
+
+.category, .colors {
+    color: #666;
+    font-size: 12px;
+    margin: 0 0 2px 0;
+}
+
+.promo-tag {
+    font-size: 11px;
+    color: #000;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+.add-to-cart-icon {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: white;
+    border-radius: 50%;
+    padding: 12px;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+    border: none;
+    font-size: 24px; /* BESAR */
+    width: 50px;     /* BESAR */
+    height: 50px;    /* BESAR */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.add-to-cart-icon:hover {
+    background: #f0f0f0;
+    transform: scale(1.1);
+}

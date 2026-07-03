@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laman Web Gabungan</title>
+    <link rel="stylesheet" href="style1.css">
+    
+    <style>
+        .navbar {
+            position: relative; /* Untuk menempatkan tombol keranjang */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Tombol 'Lihat Keranjang' di Navbar */
+        .view-basket-btn {
+            background-color: black;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            cursor: pointer;
+            font-size: 14px;
+            border-radius: 4px;
+            position: absolute; /* Letakkan di kanan navbar */
+            right: 20px;
+        }
+
+        .basket-count {
+            background-color: red;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 10px;
+            margin-left: 5px;
+        }
+
+        /* Tombol 'Add to Basket' pada Produk */
+        .add-to-cart-btn {
+            background-color: black;
+            color: white;
+            border: none;
+            padding: 10px 0;
+            width: 100%;
+            margin-top: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .add-to-cart-btn:hover {
+            background-color: #333;
+        }
+
+        /* ==================== MODAL KERANJANG (Sketsa Anda) ==================== */
+        .modal {
+            display: none; 
+            position: fixed; 
+            z-index: 1000; 
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.4); 
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 5% auto; 
+            padding: 20px;
+            border: 1px solid #888;
+            width: 90%; 
+            max-width: 600px;
+        }
+
+        .close-btn {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .close-btn:hover,
+        .close-btn:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        
+        .cart-item-modal {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px dashed #ccc;
+        }
+        
+        .item-modal-details {
+            flex-grow: 1;
+            margin-right: 15px;
+        }
+
+        .item-modal-details p {
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .item-modal-details strong {
+            display: block;
+            font-size: 16px;
+        }
+        
+        .item-modal-qty-controls {
+            display: flex;
+            align-items: center;
+        }
+        
+        .item-modal-qty-controls input {
+            width: 30px;
+            text-align: center;
+            margin: 0 5px;
+            padding: 3px;
+            border: 1px solid #ccc;
+        }
+
+        .item-modal-qty-controls button {
+            background-color: #eee;
+            border: 1px solid #ccc;
+            padding: 2px 8px;
+            cursor: pointer;
+        }
+
+        .remove-btn {
+            background-color: #ffcccc;
+            color: #cc0000;
+            border: 1px solid #cc0000;
+            padding: 5px 10px;
+            margin-left: 10px;
+            cursor: pointer;
+        }
+
+        .modal-total {
+            text-align: right;
+            margin-top: 20px;
+            padding-top: 10px;
+            border-top: 2px solid #000;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="nav-left">
+            <a href="#" class="logo-link">
+                <img src="logoaura.png" alt="Logo" class="small-logo">
+            </a>
+        </div>
+        
+        <div class="nav-center-men">
+            <a href="#">SHOES</a>
+        </div>
+        
+        <button id="viewBasketBtn" class="view-basket-btn">
+             SEE CART <span id="basketCount" class="basket-count">0</span>
+        </button>
+    </header>
+
+    <section class="product-grid">
+        <div class="product-container">
+
+            <div class="product-card">
+                <div class="product-image-area">
+                    <img src="shoes1.png" alt="Jogit Shoes" class="product-image">
+                </div>
+                <div class="product-details">
+                    <p class="current-price">RM329.00</p>
+                    <p class="original-price">RM480.00 Original price -30%</p>
+                    <h3 class="product-name">Jogit Shoes</h3>
+                    <p class="category">Adidas</p>
+                </div>
+                <button 
+                    class="add-to-cart-btn" 
+                    data-id="S001" 
+                    data-name="Jogit Shoes" 
+                    data-price="329.00"
+                >
+                    ADD TO CART
+                </button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image-area">
+                    <img src="shoes2.png" alt="Nike Air Max Plus III" class="product-image">
+                </div>
+                <div class="product-details">
+                    <p class="current-price">RM849.00</p>
+                    <p class="original-price">RM988.00 Original price -20%</p>
+                    <h3 class="product-name">Nike Air Max Plus III</h3>
+                    <p class="category">Nike</p>
+                </div>
+                <button 
+                    class="add-to-cart-btn" 
+                    data-id="S002" 
+                    data-name="Nike Air Max Plus III" 
+                    data-price="849.00"
+                >
+                    ADD TO CART
+                </button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image-area">
+                    <img src="shop7men.png" alt="Tocco V" class="product-image">
+                </div>
+                <div class="product-details">
+                    <p class="current-price">RM119.00</p>
+                    <p class="original-price">RM229.90 Original price -20%</p>
+                    <h3 class="product-name">Tocco V</h3>
+                    <p class="category">Umbro</p>
+                </div>
+                <button 
+                    class="add-to-cart-btn" 
+                    data-id="S003" 
+                    data-name="Tocco V" 
+                    data-price="119.00"
+                >
+                    ADD TO CART
+                </button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image-area">
+                    <img src="shop1men.png" alt="Supernova Stride 2 Running Shoes" class="product-image">
+                </div>
+                <div class="product-details">
+                    <p class="current-price">RM314.30</p>
+                    <p class="original-price">RM449 Original price -40%</p>
+                    <h3 class="product-name">Supernova Stride 2 Running Shoes</h3>
+                    <p class="category">Adidas</p>
+                </div>
+                <button 
+                    class="add-to-cart-btn" 
+                    data-id="S004" 
+                    data-name="Supernova Stride 2 Running Shoes" 
+                    data-price="314.30"
+                >
+                    ADD TO CART
+                </button>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-image-area">
+                    <img src="shop5women.png" alt="MAESTRO IV 300 FG" class="product-image">
+                </div>
+                <div class="product-details">
+                    <p class="current-price">RM199.00</p>
+                    <p class="original-price">RM229 Original price -20%</p>
+                    <h3 class="product-name">MAESTRO IV 300 FG</h3>
+                    <p class="category">Lotto</p>
+                </div>
+                <button 
+                    class="add-to-cart-btn" 
+                    data-id="S005" 
+                    data-name="MAESTRO IV 300 FG" 
+                    data-price="199.00"
+                >
+                    ADD TO CART
+                </button>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-image-area">
+                    <img src="shoes6.png" alt="A'One 'Birthday Cake' EP" class="product-image">
+                </div>
+                <div class="product-details">
+                    <p class="current-price">RM509.00</p>
+                    <p class="original-price">RM699.00 Original price -40%</p>
+                    <h3 class="product-name">A'One 'Birthday Cake' EP</h3> 
+                    <p class="category">Nike</p>
+                </div>
+                <button 
+                    class="add-to-cart-btn" 
+                    data-id="S006" 
+                    data-name="A'One 'Birthday Cake' EP" 
+                    data-price="509.00"
+                >
+                    ADD TO CART
+                </button>
+            </div>	
+            
+            <div class="product-card">
+                <div class="product-image-area">
+                    <img src="shop6women.png" alt="HandBall Spezial Shoes" class="product-image">
+                </div>
+                <div class="product-details">
+                    <p class="current-price">RM449.00</p>
+                    <p class="original-price">RM506.00.00 Original price -40%</p>
+                    <h3 class="product-name">HandBall Spezial Shoes</h3> 
+                    <p class="category">Adidas</p>
+                </div>
+                <button 
+                    class="add-to-cart-btn" 
+                    data-id="S007" 
+                    data-name="HandBall Spezial Shoes" 
+                    data-price="449.00"
+                >
+                    ADD TO CART
+                </button>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-image-area">
+                    <img src="shoes8.png" alt="Samba Jane" class="product-image">
+                </div>
+                <div class="product-details">
+                    <p class="current-price">RM429.00</p>
+                    <p class="original-price">RM506.00.00 Original price -40%</p>
+                    <h3 class="product-name">Samba Jane</h3> 
+                    <p class="category">Adidas</p>
+                </div>
+                <button 
+                    class="add-to-cart-btn" 
+                    data-id="S008" 
+                    data-name="Samba Jane" 
+                    data-price="429.00"
+                >
+                    ADD TO CART
+                </button>
+            </div>
+            
+        </div>
+    </section>
+
+    <div id="basketModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Basket ↑</h2>
+            <h3>Shopping Cart</h3>
+            <div id="cartItemsContainer">
+                </div>
+            
+            <div class="modal-total">
+                Total RM: <span id="cartTotalModal">0.00</span> 
+            </div>
+            
+            <button class="add-to-cart-btn" style="width: 100%; margin-top: 20px;">
+                Checkout
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const cartItemsContainer = document.getElementById('cartItemsContainer');
+        const cartTotalModal = document.getElementById('cartTotalModal');
+
+        const basketCount = document.getElementById('basketCount');
+        const modal = document.getElementById('basketModal');
+        const closeBtn = document.querySelector('.close-btn');
+        const viewBasketBtn = document.getElementById('viewBasketBtn');
+
+        // --- Fungsi Dasar Keranjang ---
+        function getCart() {
+            const cartString = localStorage.getItem('shoppingCart');
+            return cartString ? JSON.parse(cartString) : [];
+        }
+
+        function saveCart(cart) {
+            localStorage.setItem('shoppingCart', JSON.stringify(cart));
+            updateBasketUI();
+        }
+
+        // --- Logik Update Qty (Termasuk Hapus) ---
+        function updateQty(id, change) {
+            let cart = getCart();
+            const itemIndex = cart.findIndex(item => item.id === id);
+
+            if (itemIndex > -1) {
+                cart[itemIndex].qty += change;
+
+                if (cart[itemIndex].qty <= 0) {
+                    // Hapus item jika kuantitas menjadi 0 atau kurang
+                    cart.splice(itemIndex, 1);
+                }
+            }
+            saveCart(cart);
+            renderCart(); // Perbarui tampilan modal
+        }
+
+        function removeItem(id) {
+            let cart = getCart();
+            const initialLength = cart.length;
+            
+            // Filter array, hanya simpan item yang ID-nya TIDAK sama
+            cart = cart.filter(item => item.id !== id);
+            
+            if (cart.length < initialLength) {
+                saveCart(cart);
+                renderCart();
+            }
+        }
+        
+        // --- Render Tampilan Keranjang ---
+        function renderCart() {
+            const cart = getCart();
+            cartItemsContainer.innerHTML = '';
+            let total = 0;
+
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<p style="text-align: center; padding: 20px;">YOUR CART IF ZERO.</p>';
+            } else {
+                cart.forEach(item => {
+                    const itemTotal = item.price * item.qty;
+                    total += itemTotal;
+
+                    const itemElement = document.createElement('div');
+                    itemElement.classList.add('cart-item-modal');
+                    itemElement.innerHTML = `
+                        <div class="item-modal-details">
+                            <strong>${item.name}</strong>
+                            <p>Harga Unit: RM ${item.price.toFixed(2)}</p>
+                            <p>Subtotal: RM ${itemTotal.toFixed(2)}</p>
+                        </div>
+                        <div class="item-modal-qty-controls">
+                            <button onclick="updateQty('${item.id}', -1)">-</button>
+                            <input type="number" value="${item.qty}" min="1" readonly>
+                            <button onclick="updateQty('${item.id}', 1)">+</button>
+                        </div>
+                        <button class="remove-btn" onclick="removeItem('${item.id}')">Delete</button>
+                    `;
+                    cartItemsContainer.appendChild(itemElement);
+                });
+            }
+            cartTotalModal.textContent = total.toFixed(2);
+        }
+
+        // --- Fungsi Tambah Item ---
+        function addToCart(id, name, price) {
+            let cart = getCart();
+            const existingItem = cart.find(item => item.id === id);
+
+            if (existingItem) {
+                existingItem.qty += 1;
+            } else {
+                // Pastikan harga adalah nombor yang bersih
+                const cleanPrice = parseFloat(price.replace(/RM/g, '').replace(/,/g, '').trim());
+                cart.push({ id, name, price: cleanPrice, qty: 1 });
+            }
+
+            saveCart(cart);
+            alert(${name} ADD TO CART!);
+        }
+
+        // --- Update Hitungan di Header ---
+        function updateBasketUI() {
+            const cart = getCart();
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            basketCount.textContent = totalItems;
+        }
+
+        // --- Event Listeners ---
+        
+        // 1. Tambah ke Keranjang
+        document.querySelectorAll('.add-to-cart-btn').forEach(button => {
+            // Kita perlu memastikan butang 'Checkout' tidak memicu fungsi ini
+            if (button.textContent.trim() === 'ADD TO CART') {
+                 button.addEventListener('click', function() {
+                    const id = this.getAttribute('data-id');
+                    const name = this.getAttribute('data-name');
+                    const priceElement = this.closest('.product-card').querySelector('.current-price');
+                    const price = priceElement ? priceElement.textContent.replace('RM', '').trim() : 0;
+                    
+                    addToCart(id, name, price);
+                });
+            }
+        });
+
+        // 2. Membuka Modal Keranjang
+        viewBasketBtn.addEventListener('click', () => {
+            renderCart(); 
+            modal.style.display = 'block';
+        });
+
+        // 3. Menutup Modal
+        closeBtn.addEventListener('click', () => {
+            modal.style.display = 'none';
+        });
+
+        window.addEventListener('click', (event) => {
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+        
+        // Inisialisasi hitungan keranjang
+        document.addEventListener('DOMContentLoaded', updateBasketUI);
+        
+    </script>
+
+</body>
+</html>

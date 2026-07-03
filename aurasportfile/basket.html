@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keranjang Belanja</title>
+    <style>
+        /* CSS Sederhana untuk menata layout */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            border: 1px solid #ccc; /* Mirip seperti batas halaman sketsa */
+            padding: 20px;
+        }
+        .basket-header {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        .cart-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #eee;
+        }
+        .item-image {
+            width: 80px; /* Area kotak produk */
+            height: 80px;
+            border: 1px solid #000;
+            margin-right: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 10px; /* Placeholder text */
+        }
+        .item-details {
+            flex-grow: 1; /* Ambil sisa ruang */
+        }
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            margin-left: auto; /* Dorong ke kanan */
+        }
+        .quantity-control button {
+            padding: 5px 10px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .quantity-input {
+            width: 30px;
+            text-align: center;
+            margin: 0 5px;
+            border: 1px solid #000;
+            padding: 5px;
+        }
+        .total-section {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #000;
+            font-size: 20px;
+            font-weight: bold;
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="basket-header">Basket ↑</div>
+
+    <h3>Shopping Cart</h3>
+
+    <div class="cart-item">
+        <div class="item-image">Kotak Produk 1</div>
+        <div class="item-details">
+            <p>Nama Produk 1</p>
+            <p>RM 50.00</p>
+        </div>
+        <div class="quantity-control">
+            <button>-</button>
+            <input type="number" class="quantity-input" value="1" min="1" readonly>
+            <button>+</button>
+        </div>
+    </div>
+
+    <div class="cart-item">
+        <div class="item-image">Kotak Produk 2</div>
+        <div class="item-details">
+            <p>Nama Produk 2</p>
+            <p>RM 120.00</p>
+        </div>
+        <div class="quantity-control">
+            <button>-</button>
+            <input type="number" class="quantity-input" value="2" min="1" readonly>
+            <button>+</button>
+        </div>
+    </div>
+
+    <div class="cart-item">
+        <div class="item-image">Kotak Produk 3</div>
+        <div class="item-details">
+            <p>Nama Produk 3</p>
+            <p>RM 30.00</p>
+        </div>
+        <div class="quantity-control">
+            <button>-</button>
+            <input type="number" class="quantity-input" value="1" min="1" readonly>
+            <button>+</button>
+        </div>
+    </div>
+
+    <div class="total-section">
+        Total RM: <span id="cart-total">200.00</span> 
+        </div>
+</div>
+
+</body>
+</html>
